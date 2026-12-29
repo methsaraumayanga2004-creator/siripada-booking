@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGULE PRODUCTION | Siripada Wandana</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#d8b56d;
+--dark:#080808;
+--card:#151515;
+--green:#174d35;
+--red:#713b3b;
+--orange:#a87525
+}
+body{background:var(--dark);color:white;font-family:Arial,sans-serif;line-height:1.6}
+button,input{font:inherit}
+button{cursor:pointer}
+
+header{
+position:absolute;top:0;left:0;width:100%;padding:16px 7%;
+display:flex;align-items:center;justify-content:space-between;
+z-index:5;border-bottom:1px solid #ffffff25
+}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:bold}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:white}
+.admin-btn,.back-btn{
+background:transparent;border:1px solid var(--gold);
+color:var(--gold);padding:9px 17px;border-radius:25px
+}
+.hero{
+min-height:680px;height:95vh;display:flex;align-items:center;
+justify-content:center;text-align:center;padding:120px 20px 60px;
+position:relative;overflow:hidden;background:#080808
+}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,#0008,#000d)}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero-logo{width:105px;height:105px;object-fit:contain;border-radius:50%;background:white;padding:5px;margin-bottom:22px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:13px;font-weight:bold;margin-bottom:15px}
+h1{font-size:clamp(30px,6vw,65px);color:var(--gold);line-height:1.2;margin-bottom:18px}
+.hero-sub{font-size:clamp(19px,3vw,28px);font-weight:bold}
+.hero p{color:#ddd;margin:12px 0 28px}
+.gold-btn,.submit-btn{
+display:inline-block;border:0;border-radius:30px;padding:14px 30px;
+color:#111;background:linear-gradient(135deg,#f6df9b,#b68a3d);
+font-weight:bold;text-decoration:none
+}
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{color:var(--gold);font-size:clamp(25px,4vw,38px)}
+.section-title p{color:#aaa}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:850px;margin:-35px auto 0;position:relative;z-index:2;padding:0 15px}
+.stat{background:#171717;border:1px solid #d8b56d55;border-radius:14px;text-align:center;padding:22px 10px}
+.stat strong{display:block;color:var(--gold);font-size:25px}
+.stat span{font-size:12px;color:#aaa}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1000px;margin:auto}
+.feature{background:var(--card);border:1px solid #ffffff12;border-radius:15px;overflow:hidden}
+.feature img{width:100%;height:250px;object-fit:cover;display:block;background:#222}
+.feature div{padding:20px}
+.feature h3{color:var(--gold);margin-bottom:8px}
+.feature p{color:#aaa;font-size:14px}
+.booking{background:#101010}
+.booking-layout{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:25px}
+.panel{background:var(--card);border:1px solid #d8b56d40;border-radius:16px;padding:25px}
+.panel h3{color:var(--gold);margin-bottom:18px}
+.seat-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px;font-size:13px;color:#bbb}
+.legend{display:flex;gap:15px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.available-dot{background:var(--green)}
+.pending-dot{background:var(--orange)}
+.booked-dot{background:var(--red)}
+.seat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.seat{border:0;padding:12px 3px;color:white;border-radius:7px;font-weight:bold;background:var(--green)}
+.seat.selected{background:var(--gold);color:black}
+.seat.pending{background:var(--orange);cursor:not-allowed}
+.seat.booked{background:var(--red);cursor:not-allowed}
+.seat:disabled{opacity:1}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;color:#ddd;font-size:13px;margin-bottom:7px}
+.form-group input{width:100%;background:#090909;border:1px solid #444;padding:12px;color:white;border-radius:7px;outline:none}
+.form-group input:focus{border-color:var(--gold)}
+.payment-box{border:1px solid #d8b56d66;background:#211c12;border-radius:10px;padding:17px;margin:18px 0}
+.payment-box p{display:flex;justify-content:space-between;gap:10px;margin:7px 0;font-size:14px}
+.payment-box strong{color:var(--gold)}
+.payment-contact{color:var(--gold);font-size:22px;font-weight:bold}
+.submit-btn{width:100%;border-radius:8px;font-size:15px;cursor:pointer}
+.message{margin-top:15px;padding:12px;border-radius:8px;display:none;font-size:13px;white-space:pre-wrap}
+.success{display:block;background:#174d35}
+.error{display:block;background:#652d2d}
+.footer{padding:40px 20px;text-align:center;background:#050505;border-top:1px solid #d8b56d44}
+.footer h3{color:var(--gold);letter-spacing:2px}
+.footer p{color:#999;font-size:13px;margin-top:8px}
+
+/* ADMIN LOGIN */
+.modal{
+display:none;position:fixed;inset:0;background:#000d;
+z-index:1000;align-items:center;justify-content:center;padding:20px
+}
+.modal.show{display:flex}
+.modal-box{
+width:100%;max-width:420px;background:#151515;
+border:1px solid var(--gold);border-radius:16px;padding:28px
+}
+.modal-box h2{color:var(--gold);margin-bottom:15px}
+.modal-box input{
+width:100%;padding:13px;background:#080808;
+border:1px solid #555;border-radius:7px;color:white;margin:10px 0
+}
+.modal-actions{display:flex;gap:10px;margin-top:15px}
+.modal-actions button{flex:1;padding:12px;border-radius:7px}
+.login-submit{background:var(--gold);border:0;font-weight:bold}
+.cancel-btn{background:transparent;color:white;border:1px solid #666}
+#loginError{color:#ff7777;font-size:13px}
+
+/* ADMIN DASHBOARD */
+#adminDashboard{
+display:none;position:fixed;inset:0;z-index:1100;
+background:#090909;overflow-y:auto;padding:25px 5%
+}
+.admin-wrap{max-width:1200px;margin:auto}
+.admin-top{
+display:flex;justify-content:space-between;align-items:center;
+gap:15px;flex-wrap:wrap;border-bottom:1px solid #d8b56d55;
+padding-bottom:20px;margin-bottom:25px
+}
+.admin-top h2{color:var(--gold)}
+.logout-btn{
+background:#542929;border:1px solid #a55;color:white;
+padding:10px 18px;border-radius:7px
+}
+.admin-stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:15px;margin-bottom:25px
+}
+.admin-stat{
+background:#171717;border:1px solid #d8b56d55;
+border-radius:12px;padding:20px
+}
+.admin-stat span{display:block;color:#aaa;font-size:13px}
+.admin-stat strong{display:block;color:var(--gold);font-size:25px;margin-top:8px}
+.admin-section{
+background:#151515;border:1px solid #ffffff20;
+border-radius:12px;padding:20px;margin-bottom:25px
+}
+.admin-section h3{color:var(--gold);margin-bottom:18px}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:700px}
+.admin-table th,.admin-table td{
+padding:12px;text-align:left;border-bottom:1px solid #333;font-size:13px
+}
+.admin-table th{color:var(--gold)}
+.status{
+display:inline-block;padding:4px 9px;border-radius:15px;
+font-size:11px;background:#444
+}
+.status.PENDING{background:#75501d}
+.status.CONFIRMED{background:#174d35}
+.status.REJECTED{background:#652d2d}
+.action-btn{
+padding:7px 10px;border:0;border-radius:5px;
+margin:3px;font-size:12px
+}
+.approve-btn{background:#17633c;color:white}
+.reject-btn{background:#752e2e;color:white}
+.view-btn{background:#555;color:white}
+.empty{text-align:center;color:#aaa;padding:25px}
+.admin-seats{
+display:grid;grid-template-columns:repeat(9,1fr);gap:7px
+}
+.admin-seat{
+padding:9px 3px;border-radius:5px;text-align:center;
+font-size:12px;font-weight:bold;background:var(--green)
+}
+.admin-seat.PENDING{background:var(--orange)}
+.admin-seat.CONFIRMED{background:var(--red)}
+.slip-preview{
+max-width:100%;max-height:65vh;object-fit:contain;
+display:block;margin:15px auto
+}
+.close-slip{
+display:block;margin:10px auto;background:var(--gold);
+border:0;padding:10px 20px;border-radius:6px
+}
+
+@media(max-width:750px){
+.booking-layout,.features{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(3,1fr)}
+.seat-grid{gap:6px}
+.seat{padding:10px 2px;font-size:12px}
+header{padding:12px 5%}
+section{padding:55px 5%}
+.stat strong{font-size:18px}
+.admin-stats{grid-template-columns:repeat(2,1fr)}
+.admin-seats{grid-template-columns:repeat(6,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images/logo.jpg" alt="Magule Production Logo">
+    <span>MAGULE PRODUCTION</span>
+  </div>
+  <button class="admin-btn" onclick="openAdminLogin()">Admin</button>
+</header>
+
+<main>
+<div class="hero">
+  <img src="images/background.png" class="hero-bg" alt="Sri Pada Background">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img src="images/logo.jpg" class="hero-logo" alt="Magule Production Logo">
+    <div class="eyebrow">A SPECIAL PILGRIMAGE JOURNEY</div>
+    <h1>MAGULE PRODUCTION</h1>
+    <div class="hero-sub">සිරිපා වන්දනාව</div>
+    <p>GOLDEN TOKYO PRINCESS සමඟින්<br>An Unforgettable Journey to Sacred Sri Pada</p>
+    <a href="#booking" class="gold-btn">BOOK YOUR SEAT NOW</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><strong>54</strong><span>Total Seats</span></div>
+  <div class="stat"><strong>LKR 1,800</strong><span>Per Person</span></div>
+  <div class="stat"><strong>50%</strong><span>Advance Payment</span></div>
+</div>
+
+<section>
+  <div class="section-title">
+    <h2>Experience the Journey</h2>
+    <p>Travel in comfort with GOLDEN TOKYO PRINCESS</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <img src="images/bus.png" alt="Golden Tokyo Princess Bus">
+      <div><h3>Golden Tokyo Princess</h3><p>Join our special pilgrimage journey to the sacred Sri Pada with Magule Production.</p></div>
+    </div>
+    <div class="feature">
+      <img src="images/seat.jpg" alt="Comfortable Seating">
+      <div><h3>Comfortable Seating</h3><p>Enjoy a comfortable travel experience with relaxing passenger seating.</p></div>
+    </div>
+    <div class="feature">
+      <img src="images/indoor.jpg" alt="Luxury Indoor Lighting">
+      <div><h3>Luxury Indoor Lighting System</h3><p>Experience a beautiful atmosphere with our luxury indoor lighting environment.</p></div>
+    </div>
+    <div class="feature">
+      <img src="images/journey.jpg" alt="A Memorable Journey">
+      <div><h3>A Memorable Journey</h3><p>Make your Sri Pada pilgrimage special with an unforgettable travel experience.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="section-title">
+    <h2>Reserve Your Seats</h2>
+    <p>Select your preferred seats and complete your booking.</p>
+  </div>
+
+  <div class="booking-layout">
+    <div class="panel">
+      <h3>54 Seat Selection</h3>
+      <div class="seat-info">
+        <div class="legend">
+          <span><i class="dot available-dot"></i> Available</span>
+          <span><i class="dot pending-dot"></i> Pending</span>
+          <span><i class="dot booked-dot"></i> Confirmed</span>
+        </div>
+      </div>
+      <div class="seat-info">
+        <span id="availableCount">54 Seats Available</span>
+        <span id="selectedCount">Selected: 0</span>
+      </div>
+      <div class="seat-grid" id="seatGrid"></div>
+      <p style="color:#aaa;font-size:12px;margin-top:15px">
+        Select one seat for each passenger.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>Booking Information</h3>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="customerName" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+          <label>Number of People</label>
+          <input type="number" id="people" min="1" max="54" step="1" value="1" required>
+        </div>
+        <div class="form-group">
+          <label>Selected Seat Numbers</label>
+          <input type="text" id="seatNumbers" placeholder="Select seats from the seat map" readonly required>
+        </div>
+
+        <div class="payment-box">
+          <h3>Payment Summary</h3>
+          <p><span>Price Per Person</span><strong>LKR 1,800</strong></p>
+          <p><span>Total Amount</span><strong id="totalAmount">LKR 1,800</strong></p>
+          <p><span>50% Advance Payment</span><strong id="advanceAmount">LKR 900</strong></p>
+          <p><span>Remaining Balance</span><strong id="balanceAmount">LKR 900</strong></p>
+          <hr style="border-color:#555;margin:12px 0">
+          <p style="display:block">
+            <span>Payment Contact Number</span><br>
+            <span class="payment-contact">075 340 1808</span>
+          </p>
+          <p style="color:#ddd;font-size:12px">
+            Please pay the 50% advance amount and upload your payment slip.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label>Upload Payment Slip (Max 2 MB)</label>
+          <input type="file" id="paymentSlip" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+        </div>
+        <button type="submit" class="submit-btn">SUBMIT BOOKING</button>
+        <div class="message" id="bookingMessage"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <h3>MAGULE PRODUCTION</h3>
+  <p>GOLDEN TOKYO PRINCESS සමඟින්</p>
+  <p>© 2026 MAGULE PRODUCTION. All Rights Reserved.</p>
+</footer>
+
+<!-- ADMIN LOGIN -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h2>ADMIN LOGIN</h2>
+    <p style="color:#aaa;font-size:13px">Enter your administrator PIN to continue.</p>
+    <input type="password" id="adminPin" placeholder="Enter Admin PIN">
+    <p id="loginError"></p>
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeAdminLogin()">Cancel</button>
+      <button class="login-submit" onclick="loginAdmin()">LOGIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard">
+  <div class="admin-wrap">
+
+    <div class="admin-top">
+      <div>
+        <h2>MAGULE PRODUCTION</h2>
+        <p style="color:#aaa">Booking Administration Dashboard</p>
+      </div>
+      <button class="logout-btn" onclick="logoutAdmin()">LOGOUT</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="admin-stat">
+        <span>Total Bookings</span>
+        <strong id="statBookings">0</strong>
+      </div>
+      <div class="admin-stat">
+        <span>Pending Bookings</span>
+        <strong id="statPending">0</strong>
+      </div>
+      <div class="admin-stat">
+        <span>Confirmed Bookings</span>
+        <strong id="statConfirmed">0</strong>
+      </div>
+      <div class="admin-stat">
+        <span>Confirmed Income</span>
+        <strong id="statIncome">LKR 0</strong>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h3>Booking Management</h3>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>People</th>
+              <th>Seats</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTable"></tbody>
+        </table>
+      </div>
+      <div id="noBookings" class="empty">No bookings available yet.</div>
+    </div>
+
+    <div class="admin-section">
+      <h3>54 Seats Management</h3>
+      <div class="legend" style="margin-bottom:18px">
+        <span><i class="dot available-dot"></i> Available</span>
+        <span><i class="dot pending-dot"></i> Pending</span>
+        <span><i class="dot booked-dot"></i> Confirmed</span>
+      </div>
+      <div class="admin-seats" id="adminSeatGrid"></div>
+    </div>
+
+    <div style="text-align:center;color:#777;font-size:12px;padding:20px">
+      MAGULE PRODUCTION ADMIN PANEL
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT SLIP PREVIEW -->
+<div class="modal" id="slipModal">
+  <div class="modal-box" style="max-width:750px">
+    <h2>Payment Slip</h2>
+    <div id="slipContent"></div>
+    <button class="close-slip" onclick="closeSlip()">CLOSE</button>
+  </div>
+</div>
+
+<script>
+const PRICE = 1800;
+const ADMIN_PIN = "1011";
+const STORAGE_KEY = "maguleSiripadaBookings";
+
+let selectedSeats = [];
+let bookings = [];
+let isAdminLoggedIn = false;
+
+function loadBookings(){
+  try{
+    bookings = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  }catch(error){
+    bookings = [];
+  }
+}
+
+function saveBookings(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(bookings));
+}
+
+function updateCalculator(){
+  const people = Number(document.getElementById("people").value) || 0;
+  const total = people * PRICE;
+  const advance = total * 0.5;
+  const balance = total - advance;
+
+  document.getElementById("totalAmount").textContent =
+    "LKR " + total.toLocaleString("en-US");
+
+  document.getElementById("advanceAmount").textContent =
+    "LKR " + advance.toLocaleString("en-US");
+
+  document.getElementById("balanceAmount").textContent =
+    "LKR " + balance.toLocaleString("en-US");
+}
+
+function getSeatStatus(number){
+  const booking = bookings.find(b =>
+    b.seats.includes(number) &&
+    (b.status === "PENDING" || b.status === "CONFIRMED")
+  );
+  return booking ? booking.status : "AVAILABLE";
+}
+
+function renderSeats(){
+  const grid = document.getElementById("seatGrid");
+  grid.innerHTML = "";
+  let available = 0;
+
+  for(let i=1;i<=54;i++){
+    const status = getSeatStatus(i);
+    const btn = document.createElement("button");
+
+    btn.type = "button";
+    btn.textContent = i;
+    btn.className = "seat";
+
+    if(status === "PENDING"){
+      btn.classList.add("pending");
+      btn.disabled = true;
+    }else if(status === "CONFIRMED"){
+      btn.classList.add("booked");
+      btn.disabled = true;
+    }else{
+      available++;
+      if(selectedSeats.includes(i)) btn.classList.add("selected");
+      btn.onclick = () => toggleSeat(i);
+    }
+
+    grid.appendChild(btn);
+  }
+
+  document.getElementById("availableCount").textContent =
+    available + " Seats Available";
+
+  document.getElementById("selectedCount").textContent =
+    "Selected: " + selectedSeats.length;
+}
+
+function toggleSeat(number){
+  const people = Number(document.getElementById("people").value);
+
+  if(selectedSeats.includes(number)){
+    selectedSeats = selectedSeats.filter(s => s !== number);
+  }else{
+    if(selectedSeats.length >= people){
+      alert("You can select only " + people + " seats.");
+      return;
+    }
+    selectedSeats.push(number);
+  }
+
+  selectedSeats.sort((a,b)=>a-b);
+
+  document.getElementById("seatNumbers").value =
+    selectedSeats.join(", ");
+
+  renderSeats();
+}
+
+const peopleInput = document.getElementById("people");
+
+peopleInput.addEventListener("input",function(){
+  if(this.value === ""){
+    updateCalculator();
+    return;
+  }
+
+  let value = Number(this.value);
+
+  if(value > 54){
+    this.value = 54;
+    value = 54;
+  }
+
+  if(value < 1){
+    updateCalculator();
+    return;
+  }
+
+  if(selectedSeats.length > value){
+    selectedSeats = selectedSeats.slice(0,value);
+    document.getElementById("seatNumbers").value = selectedSeats.join(", ");
+  }
+
+  updateCalculator();
+  renderSeats();
+});
+
+peopleInput.addEventListener("change",function(){
+  let value = Number(this.value);
+  if(!value || value < 1) value = 1;
+  if(value > 54) value = 54;
+  this.value = value;
+
+  if(selectedSeats.length > value){
+    selectedSeats = selectedSeats.slice(0,value);
+    document.getElementById("seatNumbers").value = selectedSeats.join(", ");
+  }
+
+  updateCalculator();
+  renderSeats();
+});
+
+/* BOOKING SUBMISSION */
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const people = Number(peopleInput.value);
+  const slip = document.getElementById("paymentSlip").files[0];
+  const message = document.getElementById("bookingMessage");
+
+  message.className = "message";
+
+  if(!name || !phone){
+    alert("Please enter your name and phone number.");
+    return;
+  }
+
+  if(!Number.isInteger(people) || people < 1 || people > 54){
+    alert("Please enter a valid number of people.");
+    return;
+  }
+
+  if(selectedSeats.length !== people){
+    alert("Please select exactly " + people + " seats.");
+    return;
+  }
+
+  if(!slip){
+    alert("Please upload your payment slip.");
+    return;
+  }
+
+  if(slip.size > 2*1024*1024){
+    alert("Payment slip must be less than 2 MB.");
+    return;
+  }
+
+  // Check seats again before saving
+  for(const seat of selectedSeats){
+    if(getSeatStatus(seat) !== "AVAILABLE"){
+      alert("One of your selected seats is no longer available. Please select again.");
+      selectedSeats = [];
+      document.getElementById("seatNumbers").value = "";
+      renderSeats();
+      return;
+    }
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(){
+    const total = people * PRICE;
+
+    const booking = {
+      id: "MP-" + Date.now(),
+      name: name,
+      phone: phone,
+      people: people,
+      seats: [...selectedSeats],
+      total: total,
+      advance: total * 0.5,
+      balance: total * 0.5,
+      slipName: slip.name,
+      slipData: reader.result,
+      date: new Date().toLocaleString(),
+      status: "PENDING"
+    };
+
+    bookings.push(booking);
+
+    try{
+      saveBookings();
+    }catch(error){
+      bookings.pop();
+      alert("Browser storage is full. Please use a smaller payment slip.");
+      return;
+    }
+
+    selectedSeats = [];
+    document.getElementById("bookingForm").reset();
+    peopleInput.value = 1;
+    document.getElementById("seatNumbers").value = "";
+
+    updateCalculator();
+    renderSeats();
+
+    message.textContent =
+      "Booking submitted successfully! Your Booking ID is " + booking.id +
+      ". Your booking is pending admin approval.";
+
+    message.className = "message success";
+
+    alert("Booking saved successfully!\nBooking ID: " + booking.id);
+  };
+
+  reader.onerror = function(){
+    alert("Unable to read the payment slip. Please try again.");
+  };
+
+  reader.readAsDataURL(slip);
+});
+
+/* ADMIN LOGIN */
+function openAdminLogin(){
+  document.getElementById("loginModal").classList.add("show");
+  document.getElementById("adminPin").value = "";
+  document.getElementById("loginError").textContent = "";
+  setTimeout(()=>document.getElementById("adminPin").focus(),100);
+}
+
+function closeAdminLogin(){
+  document.getElementById("loginModal").classList.remove("show");
+}
+
+function loginAdmin(){
+  const pin = document.getElementById("adminPin").value;
+
+  if(pin === ADMIN_PIN){
+    isAdminLoggedIn = true;
+    closeAdminLogin();
+    document.getElementById("adminDashboard").style.display = "block";
+    renderAdmin();
+  }else{
+    document.getElementById("loginError").textContent = "Incorrect PIN. Please try again.";
+  }
+}
+
+document.getElementById("adminPin").addEventListener("keydown",function(e){
+  if(e.key === "Enter") loginAdmin();
+});
+
+function logoutAdmin(){
+  isAdminLoggedIn = false;
+  document.getElementById("adminDashboard").style.display = "none";
+}
+
+/* ADMIN DASHBOARD */
+function renderAdmin(){
+  if(!isAdminLoggedIn) return;
+
+  loadBookings();
+
+  const pending = bookings.filter(b=>b.status==="PENDING").length;
+  const confirmed = bookings.filter(b=>b.status==="CONFIRMED").length;
+
+  const income = bookings
+    .filter(b=>b.status==="CONFIRMED")
+    .reduce((sum,b)=>sum+b.total,0);
+
+  document.getElementById("statBookings").textContent = bookings.length;
+  document.getElementById("statPending").textContent = pending;
+  document.getElementById("statConfirmed").textContent = confirmed;
+  document.getElementById("statIncome").textContent =
+    "LKR " + income.toLocaleString("en-US");
+
+  renderBookingTable();
+  renderAdminSeats();
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char];
+  });
+}
+
+function renderBookingTable(){
+  const tbody = document.getElementById("bookingTable");
+  const empty = document.getElementById("noBookings");
+
+  tbody.innerHTML = "";
+
+  empty.style.display = bookings.length ? "none" : "block";
+
+  bookings.slice().reverse().forEach(booking=>{
+    const row = document.createElement("tr");
+
+    const actions = `
+      <button class="action-btn view-btn" onclick="viewSlip('${booking.id}')">Slip</button>
+      ${booking.status === "PENDING" ? `
+        <button class="action-btn approve-btn" onclick="updateBooking('${booking.id}','CONFIRMED')">Approve</button>
+        <button class="action-btn reject-btn" onclick="updateBooking('${booking.id}','REJECTED')">Reject</button>
+      ` : ""}
+    `;
+
+    row.innerHTML = `
+      <td>${escapeHTML(booking.id)}</td>
+      <td>${escapeHTML(booking.name)}</td>
+      <td>${escapeHTML(booking.phone)}</td>
+      <td>${booking.people}</td>
+      <td>${booking.seats.join(", ")}</td>
+      <td>LKR ${booking.total.toLocaleString("en-US")}</td>
+      <td><span class="status ${booking.status}">${booking.status}</span></td>
+      <td>${actions}</td>
+    `;
+
+    tbody.appendChild(row);
+  });
+}
+
+function updateBooking(id,newStatus){
+  if(!isAdminLoggedIn) return;
+
+  const booking = bookings.find(b=>b.id===id);
+  if(!booking) return;
+
+  if(newStatus === "CONFIRMED"){
+    const conflict = booking.seats.some(seat=>
+      bookings.some(other=>
+        other.id !== booking.id &&
+        other.seats.includes(seat) &&
+        other.status === "CONFIRMED"
+      )
+    );
+
+    if(conflict){
+      alert("One or more seats are already confirmed in another booking.");
+      return;
+    }
+  }
+
+  const question = newStatus === "CONFIRMED"
+    ? "Approve this booking?"
+    : "Reject this booking? Its seats will become available.";
+
+  if(!confirm(question)) return;
+
+  booking.status = newStatus;
+
+  try{
+    saveBookings();
+  }catch(error){
+    alert("Unable to save this change.");
+    return;
+  }
+
+  renderAdmin();
+  renderSeats();
+  alert("Booking status updated: " + newStatus);
+}
+
+function renderAdminSeats(){
+  const grid = document.getElementById("adminSeatGrid");
+  grid.innerHTML = "";
+
+  for(let i=1;i<=54;i++){
+    const status = getSeatStatus(i);
+    const seat = document.createElement("div");
+
+    seat.className = "admin-seat " + status;
+    seat.textContent = i;
+
+    grid.appendChild(seat);
+  }
+}
+
+/* PAYMENT SLIP VIEW */
+function viewSlip(id){
+  if(!isAdminLoggedIn) return;
+
+  const booking = bookings.find(b=>b.id===id);
+  if(!booking || !booking.slipData) return;
+
+  const content = document.getElementById("slipContent");
+  content.innerHTML = "";
+
+  if(booking.slipData.startsWith("data:application/pdf")){
+    const frame = document.createElement("iframe");
+    frame.src = booking.slipData;
+    frame.style.width = "100%";
+    frame.style.height = "60vh";
+    frame.style.border = "0";
+    content.appendChild(frame);
+  }else{
+    const img = document.createElement("img");
+    img.src = booking.slipData;
+    img.className = "slip-preview";
+    img.alt = "Payment Slip";
+    content.appendChild(img);
+  }
+
+  document.getElementById("slipModal").classList.add("show");
+}
+
+function closeSlip(){
+  document.getElementById("slipModal").classList.remove("show");
+  document.getElementById("slipContent").innerHTML = "";
+}
+
+/* INITIAL LOAD */
+loadBookings();
+updateCalculator();
+renderSeats();
+</script>
+
+</body>
+</html>
