@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,7 +96,6 @@ section{padding:75px 7%}
 .footer h3{color:var(--gold);letter-spacing:2px}
 .footer p{color:#999;font-size:13px;margin-top:8px}
 
-/* ADMIN LOGIN */
 .modal{
 display:none;position:fixed;inset:0;background:#000d;
 z-index:1000;align-items:center;justify-content:center;padding:20px
@@ -117,7 +116,6 @@ border:1px solid #555;border-radius:7px;color:white;margin:10px 0
 .cancel-btn{background:transparent;color:white;border:1px solid #666}
 #loginError{color:#ff7777;font-size:13px}
 
-/* ADMIN DASHBOARD */
 #adminDashboard{
 display:none;position:fixed;inset:0;z-index:1100;
 background:#090909;overflow-y:auto;padding:25px 5%
@@ -205,7 +203,7 @@ section{padding:55px 5%}
 
 <header>
   <div class="brand">
-    <img src="images/logo.jpg" alt="Magule Production Logo">
+    <img src="logo.jpg" alt="Magule Production Logo">
     <span>MAGULE PRODUCTION</span>
   </div>
   <button class="admin-btn" onclick="openAdminLogin()">Admin</button>
@@ -213,10 +211,10 @@ section{padding:55px 5%}
 
 <main>
 <div class="hero">
-  <img src="images/background.png" class="hero-bg" alt="Sri Pada Background">
+  <img src="background.png" class="hero-bg" alt="Sri Pada Background">
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <img src="images/logo.jpg" class="hero-logo" alt="Magule Production Logo">
+    <img src="logo.jpg" class="hero-logo" alt="Magule Production Logo">
     <div class="eyebrow">A SPECIAL PILGRIMAGE JOURNEY</div>
     <h1>MAGULE PRODUCTION</h1>
     <div class="hero-sub">සිරිපා වන්දනාව</div>
@@ -238,19 +236,19 @@ section{padding:55px 5%}
   </div>
   <div class="features">
     <div class="feature">
-      <img src="images/bus.png" alt="Golden Tokyo Princess Bus">
+      <img src="bus.png" alt="Golden Tokyo Princess Bus">
       <div><h3>Golden Tokyo Princess</h3><p>Join our special pilgrimage journey to the sacred Sri Pada with Magule Production.</p></div>
     </div>
     <div class="feature">
-      <img src="images/seat.jpg" alt="Comfortable Seating">
+      <img src="seat.jpg" alt="Comfortable Seating">
       <div><h3>Comfortable Seating</h3><p>Enjoy a comfortable travel experience with relaxing passenger seating.</p></div>
     </div>
     <div class="feature">
-      <img src="images/indoor.jpg" alt="Luxury Indoor Lighting">
+      <img src="indoor.jpg" alt="Luxury Indoor Lighting">
       <div><h3>Luxury Indoor Lighting System</h3><p>Experience a beautiful atmosphere with our luxury indoor lighting environment.</p></div>
     </div>
     <div class="feature">
-      <img src="images/journey.jpg" alt="A Memorable Journey">
+      <img src="journey.jpg" alt="A Memorable Journey">
       <div><h3>A Memorable Journey</h3><p>Make your Sri Pada pilgrimage special with an unforgettable travel experience.</p></div>
     </div>
   </div>
@@ -336,7 +334,6 @@ section{padding:55px 5%}
   <p>© 2026 MAGULE PRODUCTION. All Rights Reserved.</p>
 </footer>
 
-<!-- ADMIN LOGIN -->
 <div class="modal" id="loginModal">
   <div class="modal-box">
     <h2>ADMIN LOGIN</h2>
@@ -350,7 +347,6 @@ section{padding:55px 5%}
   </div>
 </div>
 
-<!-- ADMIN DASHBOARD -->
 <div id="adminDashboard">
   <div class="admin-wrap">
 
@@ -363,22 +359,10 @@ section{padding:55px 5%}
     </div>
 
     <div class="admin-stats">
-      <div class="admin-stat">
-        <span>Total Bookings</span>
-        <strong id="statBookings">0</strong>
-      </div>
-      <div class="admin-stat">
-        <span>Pending Bookings</span>
-        <strong id="statPending">0</strong>
-      </div>
-      <div class="admin-stat">
-        <span>Confirmed Bookings</span>
-        <strong id="statConfirmed">0</strong>
-      </div>
-      <div class="admin-stat">
-        <span>Confirmed Income</span>
-        <strong id="statIncome">LKR 0</strong>
-      </div>
+      <div class="admin-stat"><span>Total Bookings</span><strong id="statBookings">0</strong></div>
+      <div class="admin-stat"><span>Pending Bookings</span><strong id="statPending">0</strong></div>
+      <div class="admin-stat"><span>Confirmed Bookings</span><strong id="statConfirmed">0</strong></div>
+      <div class="admin-stat"><span>Confirmed Income</span><strong id="statIncome">LKR 0</strong></div>
     </div>
 
     <div class="admin-section">
@@ -387,14 +371,9 @@ section{padding:55px 5%}
         <table class="admin-table">
           <thead>
             <tr>
-              <th>Booking ID</th>
-              <th>Customer</th>
-              <th>Phone</th>
-              <th>People</th>
-              <th>Seats</th>
-              <th>Total</th>
-              <th>Status</th>
-              <th>Actions</th>
+              <th>Booking ID</th><th>Customer</th><th>Phone</th>
+              <th>People</th><th>Seats</th><th>Total</th>
+              <th>Status</th><th>Actions</th>
             </tr>
           </thead>
           <tbody id="bookingTable"></tbody>
@@ -419,7 +398,6 @@ section{padding:55px 5%}
   </div>
 </div>
 
-<!-- PAYMENT SLIP PREVIEW -->
 <div class="modal" id="slipModal">
   <div class="modal-box" style="max-width:750px">
     <h2>Payment Slip</h2>
@@ -455,14 +433,9 @@ function updateCalculator(){
   const advance = total * 0.5;
   const balance = total - advance;
 
-  document.getElementById("totalAmount").textContent =
-    "LKR " + total.toLocaleString("en-US");
-
-  document.getElementById("advanceAmount").textContent =
-    "LKR " + advance.toLocaleString("en-US");
-
-  document.getElementById("balanceAmount").textContent =
-    "LKR " + balance.toLocaleString("en-US");
+  document.getElementById("totalAmount").textContent = "LKR " + total.toLocaleString("en-US");
+  document.getElementById("advanceAmount").textContent = "LKR " + advance.toLocaleString("en-US");
+  document.getElementById("balanceAmount").textContent = "LKR " + balance.toLocaleString("en-US");
 }
 
 function getSeatStatus(number){
@@ -501,11 +474,8 @@ function renderSeats(){
     grid.appendChild(btn);
   }
 
-  document.getElementById("availableCount").textContent =
-    available + " Seats Available";
-
-  document.getElementById("selectedCount").textContent =
-    "Selected: " + selectedSeats.length;
+  document.getElementById("availableCount").textContent = available + " Seats Available";
+  document.getElementById("selectedCount").textContent = "Selected: " + selectedSeats.length;
 }
 
 function toggleSeat(number){
@@ -522,10 +492,7 @@ function toggleSeat(number){
   }
 
   selectedSeats.sort((a,b)=>a-b);
-
-  document.getElementById("seatNumbers").value =
-    selectedSeats.join(", ");
-
+  document.getElementById("seatNumbers").value = selectedSeats.join(", ");
   renderSeats();
 }
 
@@ -573,7 +540,6 @@ peopleInput.addEventListener("change",function(){
   renderSeats();
 });
 
-/* BOOKING SUBMISSION */
 document.getElementById("bookingForm").addEventListener("submit",function(e){
   e.preventDefault();
 
@@ -610,7 +576,6 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
     return;
   }
 
-  // Check seats again before saving
   for(const seat of selectedSeats){
     if(getSeatStatus(seat) !== "AVAILABLE"){
       alert("One of your selected seats is no longer available. Please select again.");
@@ -664,7 +629,6 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
       ". Your booking is pending admin approval.";
 
     message.className = "message success";
-
     alert("Booking saved successfully!\nBooking ID: " + booking.id);
   };
 
@@ -675,7 +639,6 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
   reader.readAsDataURL(slip);
 });
 
-/* ADMIN LOGIN */
 function openAdminLogin(){
   document.getElementById("loginModal").classList.add("show");
   document.getElementById("adminPin").value = "";
@@ -709,7 +672,6 @@ function logoutAdmin(){
   document.getElementById("adminDashboard").style.display = "none";
 }
 
-/* ADMIN DASHBOARD */
 function renderAdmin(){
   if(!isAdminLoggedIn) return;
 
@@ -725,8 +687,7 @@ function renderAdmin(){
   document.getElementById("statBookings").textContent = bookings.length;
   document.getElementById("statPending").textContent = pending;
   document.getElementById("statConfirmed").textContent = confirmed;
-  document.getElementById("statIncome").textContent =
-    "LKR " + income.toLocaleString("en-US");
+  document.getElementById("statIncome").textContent = "LKR " + income.toLocaleString("en-US");
 
   renderBookingTable();
   renderAdminSeats();
@@ -749,7 +710,6 @@ function renderBookingTable(){
   const empty = document.getElementById("noBookings");
 
   tbody.innerHTML = "";
-
   empty.style.display = bookings.length ? "none" : "block";
 
   bookings.slice().reverse().forEach(booking=>{
@@ -834,7 +794,6 @@ function renderAdminSeats(){
   }
 }
 
-/* PAYMENT SLIP VIEW */
 function viewSlip(id){
   if(!isAdminLoggedIn) return;
 
@@ -867,7 +826,6 @@ function closeSlip(){
   document.getElementById("slipContent").innerHTML = "";
 }
 
-/* INITIAL LOAD */
 loadBookings();
 updateCalculator();
 renderSeats();
@@ -875,3 +833,4 @@ renderSeats();
 
 </body>
 </html>
+```
