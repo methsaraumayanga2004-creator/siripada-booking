@@ -84,6 +84,22 @@ section{padding:75px 7%}
 .form-group label{display:block;color:#ddd;font-size:13px;margin-bottom:7px}
 .form-group input{width:100%;background:#090909;border:1px solid #444;padding:12px;color:white;border-radius:7px;outline:none}
 .form-group input:focus{border-color:var(--gold)}
+
+.payment-method-options{
+display:flex;gap:18px;flex-wrap:wrap;
+background:#090909;border:1px solid #444;
+padding:13px;border-radius:7px
+}
+.payment-method-options label{
+display:flex;align-items:center;gap:8px;
+color:#eee;font-size:14px;cursor:pointer
+}
+.payment-method-options input{
+width:auto;accent-color:var(--gold);padding:0;margin:0
+}
+.payment-note{
+color:#aaa;font-size:12px;margin-top:8px
+}
 .payment-box{border:1px solid #d8b56d66;background:#211c12;border-radius:10px;padding:17px;margin:18px 0}
 .payment-box p{display:flex;justify-content:space-between;gap:10px;margin:7px 0;font-size:14px}
 .payment-box strong{color:var(--gold)}
@@ -147,7 +163,7 @@ border-radius:12px;padding:20px;margin-bottom:25px
 }
 .admin-section h3{color:var(--gold);margin-bottom:18px}
 .admin-table-wrap{overflow-x:auto}
-.admin-table{width:100%;border-collapse:collapse;min-width:700px}
+.admin-table{width:100%;border-collapse:collapse;min-width:780px}
 .admin-table th,.admin-table td{
 padding:12px;text-align:left;border-bottom:1px solid #333;font-size:13px
 }
@@ -312,14 +328,32 @@ section{padding:55px 5%}
             <span class="payment-contact">075 340 1808</span>
           </p>
           <p style="color:#ddd;font-size:12px">
-            Please pay the 50% advance amount and upload your payment slip.
+            Online payment requires 50% advance payment. Cash payments can be completed directly.
           </p>
         </div>
 
         <div class="form-group">
+          <label>Select Payment Method</label>
+          <div class="payment-method-options">
+            <label>
+              <input type="radio" name="paymentMethod" value="ONLINE" checked>
+              Online Payment
+            </label>
+            <label>
+              <input type="radio" name="paymentMethod" value="CASH">
+              Cash Payment
+            </label>
+          </div>
+          <p class="payment-note" id="paymentMethodNote">
+            Select Online Payment and upload your payment slip.
+          </p>
+        </div>
+
+        <div class="form-group" id="paymentSlipGroup">
           <label>Upload Payment Slip (Max 2 MB)</label>
           <input type="file" id="paymentSlip" accept="image/jpeg,image/png,image/webp,application/pdf" required>
         </div>
+
         <button type="submit" class="submit-btn">SUBMIT BOOKING</button>
         <div class="message" id="bookingMessage"></div>
       </form>
@@ -371,9 +405,15 @@ section{padding:55px 5%}
         <table class="admin-table">
           <thead>
             <tr>
-              <th>Booking ID</th><th>Customer</th><th>Phone</th>
-              <th>People</th><th>Seats</th><th>Total</th>
-              <th>Status</th><th>Actions</th>
+              <th>Booking ID</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>People</th>
+              <th>Seats</th>
+              <th>Total</th>
+              <th>Payment Method</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="bookingTable"></tbody>
@@ -400,7 +440,7 @@ section{padding:55px 5%}
 
 <div class="modal" id="slipModal">
   <div class="modal-box" style="max-width:750px">
-    <h2>Payment Slip</h2>
+    <h2>Payment Details</h2>
     <div id="slipContent"></div>
     <button class="close-slip" onclick="closeSlip()">CLOSE</button>
   </div>
@@ -426,6 +466,33 @@ function loadBookings(){
 function saveBookings(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(bookings));
 }
+
+function getPaymentMethod(){
+  const selected = document.querySelector('input[name="paymentMethod"]:checked');
+  return selected ? selected.value : "ONLINE";
+}
+
+function updatePaymentMethodUI(){
+  const method = getPaymentMethod();
+  const slipGroup = document.getElementById("paymentSlipGroup");
+  const slipInput = document.getElementById("paymentSlip");
+  const note = document.getElementById("paymentMethodNote");
+
+  if(method === "ONLINE"){
+    slipGroup.style.display = "block";
+    slipInput.required = true;
+    note.textContent = "Please pay the 50% advance amount and upload your payment slip.";
+  }else{
+    slipGroup.style.display = "none";
+    slipInput.required = false;
+    slipInput.value = "";
+    note.textContent = "Cash Payment selected. No payment slip is required. Your booking will be pending until admin confirmation.";
+  }
+}
+
+document.querySelectorAll('input[name="paymentMethod"]').forEach(input=>{
+  input.addEventListener("change",updatePaymentMethodUI);
+});
 
 function updateCalculator(){
   const people = Number(document.getElementById("people").value) || 0;
@@ -540,6 +607,63 @@ peopleInput.addEventListener("change",function(){
   renderSeats();
 });
 
+function completeBooking(slipData,slipName){
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const people = Number(peopleInput.value);
+  const paymentMethod = getPaymentMethod();
+  const total = people * PRICE;
+
+  const booking = {
+    id: "MP-" + Date.now(),
+    name: name,
+    phone: phone,
+    people: people,
+    seats: [...selectedSeats],
+    total: total,
+    advance: total * 0.5,
+    balance: total * 0.5,
+    paymentMethod: paymentMethod,
+    slipName: slipName || "",
+    slipData: slipData || null,
+    date: new Date().toLocaleString(),
+    status: "PENDING"
+  };
+
+  bookings.push(booking);
+
+  try{
+    saveBookings();
+  }catch(error){
+    bookings.pop();
+    alert("Browser storage is full. Please use a smaller payment slip.");
+    return;
+  }
+
+  selectedSeats = [];
+  document.getElementById("bookingForm").reset();
+  peopleInput.value = 1;
+  document.getElementById("seatNumbers").value = "";
+
+  updateCalculator();
+  updatePaymentMethodUI();
+  renderSeats();
+
+  const message = document.getElementById("bookingMessage");
+  message.textContent =
+    "Booking submitted successfully! Your Booking ID is " + booking.id +
+    ". Payment Method: " + booking.paymentMethod +
+    ". Your booking is pending admin approval.";
+
+  message.className = "message success";
+
+  alert(
+    "Booking saved successfully!\n" +
+    "Booking ID: " + booking.id +
+    "\nPayment Method: " + booking.paymentMethod
+  );
+}
+
 document.getElementById("bookingForm").addEventListener("submit",function(e){
   e.preventDefault();
 
@@ -547,6 +671,7 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
   const phone = document.getElementById("customerPhone").value.trim();
   const people = Number(peopleInput.value);
   const slip = document.getElementById("paymentSlip").files[0];
+  const paymentMethod = getPaymentMethod();
   const message = document.getElementById("bookingMessage");
 
   message.className = "message";
@@ -566,12 +691,12 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
     return;
   }
 
-  if(!slip){
-    alert("Please upload your payment slip.");
+  if(paymentMethod === "ONLINE" && !slip){
+    alert("Please upload your online payment slip.");
     return;
   }
 
-  if(slip.size > 2*1024*1024){
+  if(paymentMethod === "ONLINE" && slip && slip.size > 2*1024*1024){
     alert("Payment slip must be less than 2 MB.");
     return;
   }
@@ -586,50 +711,15 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
     }
   }
 
+  if(paymentMethod === "CASH"){
+    completeBooking(null,"");
+    return;
+  }
+
   const reader = new FileReader();
 
   reader.onload = function(){
-    const total = people * PRICE;
-
-    const booking = {
-      id: "MP-" + Date.now(),
-      name: name,
-      phone: phone,
-      people: people,
-      seats: [...selectedSeats],
-      total: total,
-      advance: total * 0.5,
-      balance: total * 0.5,
-      slipName: slip.name,
-      slipData: reader.result,
-      date: new Date().toLocaleString(),
-      status: "PENDING"
-    };
-
-    bookings.push(booking);
-
-    try{
-      saveBookings();
-    }catch(error){
-      bookings.pop();
-      alert("Browser storage is full. Please use a smaller payment slip.");
-      return;
-    }
-
-    selectedSeats = [];
-    document.getElementById("bookingForm").reset();
-    peopleInput.value = 1;
-    document.getElementById("seatNumbers").value = "";
-
-    updateCalculator();
-    renderSeats();
-
-    message.textContent =
-      "Booking submitted successfully! Your Booking ID is " + booking.id +
-      ". Your booking is pending admin approval.";
-
-    message.className = "message success";
-    alert("Booking saved successfully!\nBooking ID: " + booking.id);
+    completeBooking(reader.result,slip.name);
   };
 
   reader.onerror = function(){
@@ -715,8 +805,10 @@ function renderBookingTable(){
   bookings.slice().reverse().forEach(booking=>{
     const row = document.createElement("tr");
 
+    const paymentMethod = booking.paymentMethod || "ONLINE";
+
     const actions = `
-      <button class="action-btn view-btn" onclick="viewSlip('${booking.id}')">Slip</button>
+      <button class="action-btn view-btn" onclick="viewSlip('${booking.id}')">Payment</button>
       ${booking.status === "PENDING" ? `
         <button class="action-btn approve-btn" onclick="updateBooking('${booking.id}','CONFIRMED')">Approve</button>
         <button class="action-btn reject-btn" onclick="updateBooking('${booking.id}','REJECTED')">Reject</button>
@@ -730,6 +822,7 @@ function renderBookingTable(){
       <td>${booking.people}</td>
       <td>${booking.seats.join(", ")}</td>
       <td>LKR ${booking.total.toLocaleString("en-US")}</td>
+      <td>${escapeHTML(paymentMethod)}</td>
       <td><span class="status ${booking.status}">${booking.status}</span></td>
       <td>${actions}</td>
     `;
@@ -798,12 +891,21 @@ function viewSlip(id){
   if(!isAdminLoggedIn) return;
 
   const booking = bookings.find(b=>b.id===id);
-  if(!booking || !booking.slipData) return;
+  if(!booking) return;
 
   const content = document.getElementById("slipContent");
   content.innerHTML = "";
 
-  if(booking.slipData.startsWith("data:application/pdf")){
+  if(!booking.slipData){
+    const info = document.createElement("p");
+    info.style.color = "#ddd";
+    info.style.textAlign = "center";
+    info.style.padding = "25px";
+    info.textContent = booking.paymentMethod === "CASH"
+      ? "CASH PAYMENT SELECTED - No payment slip uploaded."
+      : "No payment slip uploaded.";
+    content.appendChild(info);
+  }else if(booking.slipData.startsWith("data:application/pdf")){
     const frame = document.createElement("iframe");
     frame.src = booking.slipData;
     frame.style.width = "100%";
@@ -828,6 +930,7 @@ function closeSlip(){
 
 loadBookings();
 updateCalculator();
+updatePaymentMethodUI();
 renderSeats();
 </script>
 
